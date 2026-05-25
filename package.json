@@ -1,0 +1,17 @@
+{
+  "name": "reaction-speed-game",
+  "version": "1.0.0",
+  "description": "反应点击测速网页游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["reaction", "game", "speed", "test"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

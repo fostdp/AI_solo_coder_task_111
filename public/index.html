@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反应点击测速</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>反应点击测速</h1>
+            <p class="subtitle" id="subtitle">测试你的反应速度！点击出现的光点</p>
+        </header>
+
+        <div class="mode-selector" id="modeSelector">
+            <div class="mode-card active" data-mode="single">
+                <div class="mode-icon">👤</div>
+                <h3>单人标准</h3>
+                <p>经典10轮测试，去掉高低分取平均</p>
+            </div>
+            <div class="mode-card" data-mode="dual">
+                <div class="mode-icon">👥</div>
+                <h3>双人对战</h3>
+                <p>左右分屏，同时测试，比谁更快</p>
+            </div>
+            <div class="mode-card" data-mode="color">
+                <div class="mode-icon">🎨</div>
+                <h3>颜色辨别</h3>
+                <p>点击<span class="green-dot"></span>绿光，避开<span class="red-dot"></span>红光</p>
+            </div>
+        </div>
+
+        <div class="single-mode-container" id="singleModeContainer" style="display: block;">
+            <div class="game-status" id="singleGameStatus">
+                <div class="status-item">
+                    <span class="label">回合</span>
+                    <span class="value" id="round">1 / 10</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">平均反应</span>
+                    <span class="value" id="average">-- ms</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">最佳</span>
+                    <span class="value" id="best">-- ms</span>
+                </div>
+            </div>
+
+            <div class="game-area" id="gameArea">
+                <div class="instruction" id="instruction">选择模式后点击开始</div>
+                <canvas id="gameCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="dual-mode-container" id="dualModeContainer" style="display: none;">
+            <div class="dual-players">
+                <div class="player-section player-left">
+                    <h3 class="player-name">玩家 1</h3>
+                    <div class="game-status mini">
+                        <div class="status-item">
+                            <span class="label">回合</span>
+                            <span class="value" id="p1Round">1 / 10</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">平均</span>
+                            <span class="value" id="p1Avg">-- ms</span>
+                        </div>
+                    </div>
+                    <div class="game-area dual-area" id="p1Area">
+                        <div class="instruction" id="p1Instruction">等待开始</div>
+                        <canvas id="p1Canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="vs-divider">
+                    <span class="vs-text">VS</span>
+                </div>
+
+                <div class="player-section player-right">
+                    <h3 class="player-name">玩家 2</h3>
+                    <div class="game-status mini">
+                        <div class="status-item">
+                            <span class="label">回合</span>
+                            <span class="value" id="p2Round">1 / 10</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">平均</span>
+                            <span class="value" id="p2Avg">-- ms</span>
+                        </div>
+                    </div>
+                    <div class="game-area dual-area" id="p2Area">
+                        <div class="instruction" id="p2Instruction">等待开始</div>
+                        <canvas id="p2Canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel" style="display: none;">
+            <h2 id="resultTitle">游戏结束！</h2>
+            <div class="dual-result" id="dualResult" style="display: none;">
+                <div class="dual-result-player" id="dualResultP1">
+                    <h3>玩家 1</h3>
+                    <div class="final-score">
+                        <span class="score" id="p1FinalScore">-- ms</span>
+                    </div>
+                    <div class="score-details" id="p1ScoreDetails"></div>
+                </div>
+                <div class="dual-result-winner" id="dualResultWinner">
+                    <span class="winner-text">平局！</span>
+                </div>
+                <div class="dual-result-player" id="dualResultP2">
+                    <h3>玩家 2</h3>
+                    <div class="final-score">
+                        <span class="score" id="p2FinalScore">-- ms</span>
+                    </div>
+                    <div class="score-details" id="p2ScoreDetails"></div>
+                </div>
+            </div>
+            <div class="single-result" id="singleResult">
+                <div class="final-score">
+                    <span class="label">最终成绩</span>
+                    <span class="score" id="finalScore">-- ms</span>
+                </div>
+                <div class="score-details" id="scoreDetails"></div>
+                <div class="name-input" id="nameInput">
+                    <input type="text" id="playerName" placeholder="输入你的名字（可选）" maxlength="20">
+                    <button id="saveBtn">保存成绩</button>
+                </div>
+            </div>
+            <button class="restart-btn" id="restartBtn">再来一局</button>
+            <button class="mode-btn" id="changeModeBtn">选择其他模式</button>
+        </div>
+
+        <div class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <h3>历史成绩</h3>
+                <div class="chart-toggle">
+                    <button class="toggle-btn active" data-view="list">列表</button>
+                    <button class="toggle-btn" data-view="chart">趋势图</button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="no-history">暂无历史记录</p>
+            </div>
+            <div class="chart-container" id="chartContainer" style="display: none;">
+                <canvas id="chartCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
